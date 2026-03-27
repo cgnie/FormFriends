@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormFriends</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">FormFriends</h1>
+      <button id="settingsBtn" class="icon-btn" title="设置">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="upload">上传文件</button>
+      <button class="tab" data-tab="history">历史记录</button>
+      <button class="tab" data-tab="templates">模板</button>
+    </div>
+
+    <div class="tab-content">
+      <!-- 上传文件面板 -->
+      <div id="uploadPanel" class="panel active">
+        <div class="upload-area" id="uploadArea">
+          <svg class="upload-icon" width="48" height="48" viewBox="0 0 48 48" fill="currentColor">
+            <path d="M38 16h-8V8h-12v8H10c-2.21 0-4 1.79-4 4v20c0 2.21 1.79 4 4 4h28c2.21 0 4-1.79 4-4V20c0-2.21-1.79-4-4-4zm-14-6v12h-4l6 6 6-6h-4V10h-4z"/>
+          </svg>
+          <p class="upload-text">拖拽文件到此处或点击上传</p>
+          <p class="upload-hint">支持 PDF, Excel, Word 格式,最大20MB</p>
+          <input type="file" id="fileInput" accept=".pdf,.xls,.xlsx,.docx" hidden>
+        </div>
+
+        <div class="parse-result" id="parseResult" style="display: none;">
+          <h3>解析结果</h3>
+          <div class="result-content" id="resultContent"></div>
+          <button id="clearResultBtn" class="btn-text">清除结果</button>
+        </div>
+
+        <div class="clipboard-area">
+          <label>或直接粘贴文本:</label>
+          <textarea id="clipboardInput" placeholder="将剪贴板内容粘贴到此处..."></textarea>
+        </div>
+
+        <button id="fillBtn" class="btn btn-primary" disabled>
+          <span class="btn-text">自动填写</span>
+          <span class="btn-spinner" style="display: none;"></span>
+        </button>
+      </div>
+
+      <!-- 历史记录面板 -->
+      <div id="historyPanel" class="panel">
+        <div class="list-header">
+          <h3>填写历史</h3>
+          <button id="clearHistoryBtn" class="btn-text">清空</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="empty-text">暂无历史记录</p>
+        </div>
+      </div>
+
+      <!-- 模板面板 -->
+      <div id="templatesPanel" class="panel">
+        <div class="list-header">
+          <h3>数据模板</h3>
+          <button id="saveTemplateBtn" class="btn-text">保存为模板</button>
+        </div>
+        <div class="template-list" id="templateList">
+          <p class="empty-text">暂无模板</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+      <span id="statusIcon"></span>
+      <span id="statusText">就绪</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

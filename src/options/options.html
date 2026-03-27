@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>设置 - FormFriends</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>⚙️ 设置</h1>
+      <p class="subtitle">配置您的 FormFriends</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="models">
+        <span class="tab-icon">🤖</span>
+        <span class="tab-text">AI模型</span>
+      </button>
+      <button class="tab" data-tab="access">
+        <span class="tab-icon">🔒</span>
+        <span class="tab-text">访问控制</span>
+      </button>
+      <button class="tab" data-tab="data">
+        <span class="tab-icon">💾</span>
+        <span class="tab-text">数据管理</span>
+      </button>
+      <button class="tab" data-tab="about">
+        <span class="tab-icon">ℹ️</span>
+        <span class="tab-text">关于</span>
+      </button>
+    </div>
+
+    <!-- AI模型配置面板 -->
+    <div id="modelsPanel" class="panel active">
+      <div class="panel-header">
+        <h2>AI模型配置</h2>
+        <button id="addModelBtn" class="btn btn-primary">
+          <span>+</span> 添加模型
+        </button>
+      </div>
+
+      <div class="info-box">
+        <p>💡 <strong>提示:</strong> 配置OpenAI兼容的API密钥以启用AI功能。支持OpenAI、Azure OpenAI或任何兼容OpenAI协议的服务。</p>
+      </div>
+
+      <div id="modelsList" class="models-list">
+        <div class="empty-state">
+          <p>暂无AI模型配置</p>
+          <p class="empty-hint">点击上方"添加模型"按钮开始配置</p>
+        </div>
+      </div>
+
+      <div id="modelForm" class="form-card" style="display: none;">
+        <h3 id="formTitle">添加AI模型</h3>
+        <form id="modelConfigForm">
+          <input type="hidden" id="modelId">
+
+          <div class="form-group">
+            <label for="modelName">模型名称 <span class="required">*</span></label>
+            <input type="text" id="modelName" required
+                   placeholder="例如: OpenAI GPT-4"
+                   class="form-control">
+            <small class="form-text">为这个配置起一个易记的名称</small>
+          </div>
+
+          <div class="form-group">
+            <label for="apiUrl">API地址 <span class="required">*</span></label>
+            <input type="url" id="apiUrl" required
+                   placeholder="https://api.openai.com/v1"
+                   class="form-control">
+            <small class="form-text">完整的API基础URL,包含版本号</small>
+          </div>
+
+          <div class="form-group">
+            <label for="apiKey">API密钥 <span class="required">*</span></label>
+            <input type="password" id="apiKey" required
+                   placeholder="sk-..."
+                   class="form-control">
+            <small class="form-text">您的API访问密钥,将被安全存储在本地</small>
+          </div>
+
+          <div class="form-group">
+            <label for="modelVersion">模型名称 <span class="required">*</span></label>
+            <input type="text" id="modelVersion" required
+                   placeholder="gpt-4"
+                   class="form-control">
+            <small class="form-text">要使用的具体模型名称</small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 保存</button>
+            <button type="button" id="cancelModelBtn" class="btn btn-secondary">取消</button>
+            <button type="button" id="testModelBtn" class="btn btn-secondary">🔍 测试连接</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 访问控制面板 -->
+    <div id="accessPanel" class="panel">
+      <div class="panel-header">
+        <h2>网站访问控制</h2>
+      </div>
+
+      <div class="info-box">
+        <p>🔒 <strong>隐私:</strong> 控制插件在哪些网站上运行。建议仅在使用插件的网站上启用。</p>
+      </div>
+
+      <div class="form-group">
+        <label for="accessMode">控制模式</label>
+        <select id="accessMode" class="form-control">
+          <option value="all">全部允许 - 在所有网站上运行</option>
+          <option value="whitelist">白名单模式 - 仅在以下网站运行</option>
+          <option value="blacklist">黑名单模式 - 在以下网站不运行</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>域名列表</label>
+        <div class="domain-input-group">
+          <input type="text" id="domainInput" placeholder="*.example.com 或 example.com"
+                 class="form-control">
+          <button id="addDomainBtn" class="btn btn-secondary">添加</button>
+        </div>
+        <small class="form-text">支持通配符 *.example.com 来匹配所有子域名</small>
+      </div>
+
+      <div id="domainsList" class="domains-list">
+        <div class="empty-state">
+          <p>域名列表为空</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据管理面板 -->
+    <div id="dataPanel" class="panel">
+      <div class="panel-header">
+        <h2>数据管理</h2>
+      </div>
+
+      <div class="data-section">
+        <h3>📊 历史记录</h3>
+        <div class="data-stats">
+          共有 <span id="historyCount" class="stat-number">0</span> 条历史记录
+        </div>
+        <div class="data-actions">
+          <button id="exportHistoryBtn" class="btn btn-secondary">📤 导出历史</button>
+          <button id="clearHistoryBtn" class="btn btn-danger">🗑️ 清空历史记录</button>
+        </div>
+      </div>
+
+      <div class="data-section">
+        <h3>📋 数据模板</h3>
+        <div class="data-stats">
+          共有 <span id="templatesCount" class="stat-number">0</span> 个模板
+        </div>
+        <div class="data-actions">
+          <button id="exportTemplatesBtn" class="btn btn-secondary">📤 导出模板</button>
+          <button id="clearTemplatesBtn" class="btn btn-danger">🗑️ 清空所有模板</button>
+        </div>
+      </div>
+
+      <div class="data-section danger-zone">
+        <h3>⚠️ 危险操作</h3>
+        <p>这些操作将永久删除数据,请谨慎操作!</p>
+        <button id="clearAllBtn" class="btn btn-danger">💥 清除所有数据</button>
+      </div>
+    </div>
+
+    <!-- 关于面板 -->
+    <div id="aboutPanel" class="panel">
+      <div class="panel-header">
+        <h2>关于</h2>
+      </div>
+
+      <div class="about-content">
+        <div class="about-card">
+          <h1 class="app-name">🤖 FormFriends</h1>
+          <p class="app-version">版本 1.0.0</p>
+          <p class="app-description">
+            通过AI大模型智能识别表单字段,一键自动填写,提升10倍填写效率!
+          </p>
+        </div>
+
+        <div class="feature-list">
+          <h3>✨ 核心功能</h3>
+          <ul>
+            <li>🤖 <strong>AI智能匹配</strong> - 自动分析表单字段,准确匹配用户数据</li>
+            <li>📄 <strong>多源数据</strong> - 支持PDF/Excel/Word文件,剪贴板,历史记录</li>
+            <li>⚡ <strong>一键填写</strong> - 简单点击即可完成表单填写</li>
+            <li>🔒 <strong>数据安全</strong> - 本地存储,API密钥自管理</li>
+            <li>🎯 <strong>网站控制</strong> - 白名单/黑名单管理访问权限</li>
+          </ul>
+        </div>
+
+        <div class="info-list">
+          <h3>📚 使用帮助</h3>
+          <ol>
+            <li>配置AI模型（需要OpenAI兼容的API密钥）</li>
+            <li>打开包含表单的网页</li>
+            <li>点击插件图标,上传包含数据的文件</li>
+            <li>点击"自动填写"按钮</li>
+            <li>检查填写结果并提交表单</li>
+          </ol>
+        </div>
+
+        <div class="links">
+          <h3>🔗 相关链接</h3>
+          <a href="https://github.com" target="_blank" class="link-item">
+            <span>📖</span> 项目文档
+          </a>
+          <a href="https://github.com" target="_blank" class="link-item">
+            <span>🐛</span> 问题反馈
+          </a>
+          <a href="https://github.com" target="_blank" class="link-item">
+            <span>⭐</span> 给个好评
+          </a>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2026 FormFriends Team. All rights reserved.</p>
+          <p class="license">Released under the MIT License</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display: none;"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
