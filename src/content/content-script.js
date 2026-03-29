@@ -483,6 +483,14 @@ class ContentScript {
     sendResponse({
       success: true,
       results: results,
+      // 新增：详细的匹配信息
+      scanDetails: {
+        fields: fields,  // 扫描到的所有字段
+        matchedFields: matchResponse.matched,  // 匹配成功的字段
+        unmatchedFields: matchResponse.unmatched  // 未匹配的字段
+      },
+      // 新增：用户输入的原始数据
+      inputData: data,
       summary: {
         total: fields.length,
         filled: results.filter(r => r.success).length,
